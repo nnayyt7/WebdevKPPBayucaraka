@@ -10,7 +10,7 @@ Halaman dibuat **satu layar penuh tanpa scroll**, mengikuti tampilan desktop di 
 | **Nama** | Fadlan Iffat Inayat |
 | **NRP** | 5027261098 |
 | **Live Demo** | [https://fadlanhiking.vercel.app](https://fadlanhiking.vercel.app/) |
-| **Desain Figma** | [MNTN – Landing Page (Figma)]([https://www.figma.com/design/8UV6KGR1E9XO7eh550yC7G/MNTN---Landing-Page--Community-?node-id=748-98](https://www.figma.com/design/8UV6KGR1E9XO7eh550yC7G/Dekstop-Navbar-KPP-webdev-Bayucaraka?node-id=0-1&m=dev&t=ENoRGKPUuffWVuFG-1)) |
+| **Desain Figma** | [Dekstop Navbar KPP webdev Bayucaraka (Figma)]([https://www.figma.com/design/8UV6KGR1E9XO7eh550yC7G/MNTN---Landing-Page--Community-?node-id=748-98](https://www.figma.com/design/8UV6KGR1E9XO7eh550yC7G/Dekstop-Navbar-KPP-webdev-Bayucaraka?node-id=0-1&m=dev&t=ENoRGKPUuffWVuFG-1)) |
 
 ## Preview
 
