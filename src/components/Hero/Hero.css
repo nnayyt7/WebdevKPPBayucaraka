@@ -1,0 +1,442 @@
+/*
+  Hero satu layar.
+  Semua layer gambar ada di dalam .hero__stage yang rasionya sama dengan frame Figma
+  (1559 x 1003). Stage selalu menutupi layar penuh (seperti background-size: cover),
+  jadi posisi layer tetap sama persis dengan desain di ukuran layar mana pun.
+*/
+.hero {
+  --mx: 0;
+  --my: 0;
+  --focus: 50%; /* titik tengah gambar yang dijaga saat layar sempit */
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #6f8589;
+  isolation: isolate;
+}
+
+/* ---------- Layer gambar ---------- */
+.hero__stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, calc(100dvh * 1559 / 1003));
+  aspect-ratio: 1559 / 1003;
+  translate: calc(-1 * var(--focus)) -50%;
+  scale: 1.07;
+  transform-origin: 50% 60%;
+  container-type: inline-size;
+  z-index: -2;
+  animation: stage-in 2.6s var(--ease-out) both;
+}
+
+@keyframes stage-in {
+  from {
+    scale: 1.18;
+    filter: brightness(0.6) saturate(0.8);
+  }
+}
+
+.hero__layer {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+  transform: translate3d(
+    calc(var(--mx) * var(--depth, 0) * -24px),
+    calc(var(--my) * var(--depth, 0) * -14px),
+    0
+  );
+}
+
+.hero__layer img {
+  width: 100%;
+  height: auto;
+}
+
+.hero__sky {
+  bottom: 9.17%;
+}
+
+.hero__sky img {
+  animation: sky-drift 30s ease-in-out infinite alternate;
+}
+
+@keyframes sky-drift {
+  to {
+    transform: scale(1.04) translateX(-1.2%);
+  }
+}
+
+.hero__shade-wrap {
+  top: 0;
+}
+
+.hero__shade {
+  opacity: 0.55;
+  mix-blend-mode: multiply;
+}
+
+.hero__mountains {
+  bottom: 4.99%;
+}
+
+.hero__foreground {
+  bottom: 0;
+}
+
+.hero__fade {
+  bottom: -1px;
+}
+
+/* ---------- Cahaya emas ---------- */
+.hero__glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  mix-blend-mode: screen;
+}
+
+.hero__glow-core {
+  position: absolute;
+  inset: -30% -25% 10% 20%;
+  background:
+    radial-gradient(ellipse 40% 45% at 80% 15%, rgba(255, 214, 140, 0.85) 0%, rgba(255, 180, 90, 0.35) 38%, transparent 70%),
+    radial-gradient(ellipse 70% 75% at 90% 5%, rgba(251, 160, 70, 0.42) 0%, transparent 65%);
+  animation: glow-drift 14s ease-in-out infinite alternate, glow-in 3s ease-out both;
+  transform: translate3d(calc(var(--mx) * 18px), calc(var(--my) * 12px), 0);
+}
+
+@keyframes glow-drift {
+  0% {
+    opacity: 0.8;
+    scale: 1;
+    rotate: 0deg;
+  }
+  100% {
+    opacity: 1;
+    scale: 1.12;
+    rotate: -4deg;
+  }
+}
+
+@keyframes glow-in {
+  from {
+    filter: brightness(0);
+  }
+}
+
+.hero__rays {
+  position: absolute;
+  inset: -40% -20% 20% 20%;
+  background: repeating-conic-gradient(
+    from 200deg at 95% 0%,
+    rgba(255, 220, 160, 0) 0deg 4deg,
+    rgba(255, 220, 160, 0.09) 4deg 7deg
+  );
+  filter: blur(10px);
+  mask-image: radial-gradient(ellipse 70% 70% at 90% 5%, #000 0%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 90% 5%, #000 0%, transparent 75%);
+  transform-origin: 95% 0%;
+  animation: rays-sway 18s ease-in-out infinite alternate;
+}
+
+@keyframes rays-sway {
+  from {
+    rotate: -3deg;
+    opacity: 0.6;
+  }
+  to {
+    rotate: 4deg;
+    opacity: 1;
+  }
+}
+
+.hero__mote {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 228, 170, 0.9);
+  box-shadow: 0 0 8px 2px rgba(251, 215, 132, 0.5);
+  opacity: 0;
+  animation: mote-float linear infinite;
+}
+
+@keyframes mote-float {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  20% {
+    opacity: 0.8;
+  }
+  80% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-40px, -90px, 0);
+  }
+}
+
+/* ---------- Teks ---------- */
+.hero__content {
+  position: absolute;
+  left: 22.1%;
+  top: 35%;
+  padding-right: var(--pad-x);
+  transform: translate3d(calc(var(--mx) * 14px), calc(var(--my) * 9px), 0);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  color: var(--gold);
+  font-size: clamp(12px, 1.2vw, 18px);
+  font-weight: 800;
+  letter-spacing: 0.33em;
+  text-transform: uppercase;
+  animation: fade-up 1s var(--ease-out) 0.4s both;
+}
+
+.eyebrow::before {
+  content: '';
+  width: clamp(40px, 4.8vw, 72px);
+  height: 2px;
+  background: var(--gold);
+  transform-origin: left;
+  animation: line-grow 1s var(--ease-out) 0.3s both;
+}
+
+@keyframes line-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.hero__title {
+  margin-top: clamp(16px, 3vh, 32px);
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(36px, min(4.85vw, 9vh), 84px);
+  line-height: 1.18;
+  text-shadow: 0 4px 30px rgba(11, 29, 38, 0.25);
+}
+
+.hero__line {
+  display: block;
+  white-space: nowrap;
+}
+
+.hero__word {
+  display: inline-block;
+}
+
+.hero__word {
+  animation: word-in 1.1s var(--ease-out) both;
+  animation-delay: calc(0.6s + var(--w) * 0.09s);
+}
+
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em) rotate(2deg);
+    filter: blur(10px);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.hero__scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: clamp(16px, 2.8vh, 28px);
+  font-size: clamp(14px, 1.06vw, 16px);
+  font-weight: 700;
+  transition: color 0.3s;
+  animation: fade-up 1s var(--ease-out) 1.5s both;
+}
+
+.hero__scroll:hover {
+  color: var(--gold);
+}
+
+.hero__scroll svg {
+  animation: bounce 1.8s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+/* ---------- Follow us ---------- */
+.hero__social {
+  position: absolute;
+  left: 4.4%;
+  top: 41%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  font-size: 14px;
+  font-weight: 700;
+  animation: fade-in 1.2s ease 1.2s both;
+}
+
+.hero__social-label {
+  writing-mode: vertical-rl;
+}
+
+.hero__social a {
+  display: grid;
+  place-items: center;
+  transition: color 0.3s, transform 0.3s var(--ease-out);
+}
+
+.hero__social a:hover {
+  color: var(--gold);
+  transform: scale(1.2);
+}
+
+/* ---------- Indikator slide ---------- */
+.hero__slides {
+  --slide: 0;
+  position: absolute;
+  right: 4%;
+  top: 38%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding-right: 24px;
+  animation: fade-in 1.2s ease 1.2s both;
+}
+
+.hero__slides::before,
+.hero__slides::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.hero__slides::before {
+  bottom: 0;
+  width: 2px;
+  right: 0.5px;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.hero__slides::after {
+  width: 3px;
+  height: 25%;
+  background: var(--white);
+  transform: translateY(calc(var(--slide) * 100%));
+  transition: transform 0.6s var(--ease-out);
+}
+
+.hero__slides button {
+  height: 56px;
+  font-size: 16px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.5);
+  transition: color 0.3s, transform 0.3s var(--ease-out);
+}
+
+.hero__slides button.is-active,
+.hero__slides button:hover {
+  color: var(--white);
+}
+
+.hero__slides button:hover {
+  transform: translateX(-4px);
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1024px) {
+  .hero__content {
+    left: 14%;
+    top: 32%;
+  }
+}
+
+/* ---------- HP ---------- */
+@media (max-width: 768px) {
+  .hero {
+    --focus: 30%; /* geser gambar supaya pendaki tetap kelihatan */
+  }
+
+  .hero__content {
+    left: var(--pad-x);
+    right: var(--pad-x);
+    top: calc(var(--nav-h) + 9vh);
+    padding-right: 0;
+  }
+
+  .hero__title {
+    font-size: clamp(32px, min(10.5vw, 7vh), 52px);
+  }
+
+  .hero__line {
+    display: inline;
+    white-space: normal;
+  }
+
+  .hero__slides {
+    display: none;
+  }
+
+  .hero__social {
+    left: var(--pad-x);
+    top: auto;
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    flex-direction: row;
+  }
+
+  .hero__social-label {
+    writing-mode: horizontal-tb;
+  }
+
+}
+
+/* Layar pendek (HP landscape) */
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero__content {
+    top: calc(var(--nav-h) + 4vh);
+  }
+  .hero__title {
+    font-size: clamp(26px, 9vh, 44px);
+  }
+  .hero__social,
+  .hero__slides {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__layer,
+  .hero__content,
+  .hero__glow-core {
+    transform: none !important;
+  }
+  .hero__mote {
+    display: none;
+  }
+}

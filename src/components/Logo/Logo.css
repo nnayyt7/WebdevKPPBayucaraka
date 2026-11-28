@@ -1,0 +1,98 @@
+.logo {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  /* area sentuh sedikit lebih besar dari teks supaya efek mulai sebelum kursor tepat di huruf */
+  padding: 10px 14px 10px 0;
+  margin: -10px -14px -10px 0;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(22px, 2.1vw, 32px);
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+
+/* ---------- Tulisan ---------- */
+.logo__word {
+  position: relative;
+  display: inline-block;
+}
+
+.logo__letters {
+  display: inline-flex;
+}
+
+/* masker: huruf naik dari balik garis; elemen ini juga yang digerakkan pegas (JS) */
+.logo__mask {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.1em 0 0.08em;
+  margin: -0.1em 0 -0.08em;
+  will-change: transform;
+}
+
+.logo__char {
+  display: inline-block;
+  animation: logo-rise 0.9s var(--ease-out) both;
+  animation-delay: calc(0.35s + var(--i) * 0.045s);
+  transition: color 0.4s ease;
+  transition-delay: calc(var(--i) * 0.025s);
+}
+
+@keyframes logo-rise {
+  from {
+    transform: translateY(110%) rotate(6deg);
+  }
+}
+
+.logo:hover .logo__char {
+  color: var(--gold);
+}
+
+/* kilau emas yang menyapu huruf sesekali */
+.logo__sheen {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  color: transparent;
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgba(251, 215, 132, 0.5) 40%,
+    #fff6dc 48%,
+    var(--gold) 52%,
+    rgba(251, 215, 132, 0.5) 60%,
+    transparent 70%
+  );
+  background-size: 300% 100%;
+  background-position: 120% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: logo-sheen 5s ease-in-out 1.6s infinite;
+  transition: opacity 0.3s;
+}
+
+@keyframes logo-sheen {
+  0% {
+    background-position: 120% 0;
+  }
+  40%,
+  100% {
+    background-position: -20% 0;
+  }
+}
+
+.logo:hover .logo__sheen {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo__sheen {
+    display: none;
+  }
+}

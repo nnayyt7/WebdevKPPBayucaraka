@@ -1,0 +1,237 @@
+.navbar {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  height: var(--nav-h);
+  padding: 0 var(--pad-x);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  /* biru gelap transparan + blur, lebih gelap di kiri seperti di desain */
+  background: linear-gradient(90deg, rgba(11, 29, 38, 0.92) 0%, rgba(11, 29, 38, 0.62) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  animation: nav-in 1s var(--ease-out) both;
+}
+
+@keyframes nav-in {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}
+
+/* ---------- Links desktop ---------- */
+.navbar__links {
+  display: flex;
+  gap: clamp(24px, 2.7vw, 40px);
+}
+
+.navbar__link {
+  position: relative;
+  font-size: clamp(15px, 1.12vw, 17px);
+  font-weight: 500;
+  padding: 6px 0;
+  transition: color 0.3s;
+}
+
+.navbar__link::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gold);
+  transform: translateX(-50%) scaleX(0);
+  transition: transform 0.4s var(--ease-out);
+}
+
+.navbar__link:hover,
+.navbar__link.is-active {
+  color: var(--gold);
+}
+
+.navbar__link:hover::after,
+.navbar__link.is-active::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+/* ---------- Account & tombol ---------- */
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.navbar__account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(15px, 1.12vw, 17px);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color 0.3s;
+}
+
+.navbar__account:hover {
+  color: var(--gold);
+}
+
+.navbar__cta {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 24px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--navy);
+  font-size: clamp(15px, 1.12vw, 17px);
+  font-weight: 700;
+  white-space: nowrap;
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s;
+}
+
+/* kilau yang menyapu tombol saat hover */
+.navbar__cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.65) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s var(--ease-out);
+}
+
+.navbar__cta svg {
+  transition: transform 0.3s var(--ease-out);
+}
+
+.navbar__cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(251, 215, 132, 0.4);
+}
+
+.navbar__cta:hover::before {
+  transform: translateX(120%);
+}
+
+.navbar__cta:hover svg {
+  transform: translateX(4px);
+}
+
+/* ---------- Hamburger ---------- */
+.navbar__burger {
+  position: relative;
+  z-index: 2;
+  display: none;
+  width: 44px;
+  height: 44px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.navbar__burger span {
+  display: block;
+  height: 2px;
+  width: 26px;
+  border-radius: 2px;
+  background: var(--white);
+  transition: transform 0.4s var(--ease-out), opacity 0.3s, width 0.3s;
+}
+
+.navbar__burger span:nth-child(2) {
+  width: 18px;
+  background: var(--gold);
+}
+
+.navbar.is-open .navbar__burger span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.navbar.is-open .navbar__burger span:nth-child(2) {
+  opacity: 0;
+}
+.navbar.is-open .navbar__burger span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* ---------- Menu HP ---------- */
+.mobile-menu {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .navbar__links,
+  .navbar__actions {
+    display: none;
+  }
+
+  .navbar__burger {
+    display: flex;
+  }
+
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 49;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 48px;
+    padding: var(--nav-h) var(--pad-x) 40px;
+    background: rgba(11, 29, 38, 0.86);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s, visibility 0.4s;
+  }
+
+  .mobile-menu.is-open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .mobile-menu__links {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .mobile-menu__links a,
+  .mobile-menu__actions {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.5s, transform 0.6s var(--ease-out), color 0.3s;
+  }
+
+  .mobile-menu.is-open .mobile-menu__links a,
+  .mobile-menu.is-open .mobile-menu__actions {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(0.08s + var(--i) * 0.06s);
+  }
+
+  .mobile-menu__links a {
+    font-family: var(--font-serif);
+    font-size: clamp(32px, 8vw, 48px);
+    font-weight: 600;
+  }
+
+  .mobile-menu__links a.is-active,
+  .mobile-menu__links a:hover {
+    color: var(--gold);
+  }
+
+  .mobile-menu__actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+}
