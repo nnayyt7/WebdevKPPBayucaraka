@@ -9,10 +9,9 @@ Halaman dibuat **satu layar penuh tanpa scroll**, mengikuti tampilan desktop di 
 
 ## Preview
 
-<!-- Ganti dengan screenshot kamu, misalnya simpan di design-reference/screenshot-desktop.png -->
 | Desktop | HP |
-| --- | --- |
-| ![Desktop](design-reference/homepage-mockup.png) | _tambahkan screenshot HP_ |
+| :---: | :---: |
+| <img src="design-reference/homepage-mockup.png" alt="Tampilan desktop" width="560"> | <img src="docs/screenshots/mobile.png" alt="Tampilan HP" width="240"> |
 
 ## Tech Stack
 
@@ -45,6 +44,7 @@ npm run preview  # cek hasil build
 ## Struktur Folder
 
 ```
+├── docs/screenshots/          # screenshot hasil (untuk README)
 ├── design-reference/          # file asli dari Figma (referensi, tidak dipakai kode)
 │   ├── homepage-mockup.png
 │   └── layers/                # export layer hero asli
