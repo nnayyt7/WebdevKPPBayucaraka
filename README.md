@@ -7,8 +7,8 @@ Halaman dibuat **satu layar penuh tanpa scroll**, mengikuti tampilan desktop di 
 
 | | |
 | --- | --- |
-| **Nama** | _isi nama kamu_ |
-| **NRP** | _isi NRP kamu_ |
+| **Nama** | Fadlan Iffat Inayat |
+| **NRP** | 5027261098 |
 | **Live Demo** | [https://fadlanhiking.vercel.app](https://fadlanhiking.vercel.app/) |
 | **Desain Figma** | [MNTN – Landing Page (Figma)](https://www.figma.com/design/8UV6KGR1E9XO7eh550yC7G/MNTN---Landing-Page--Community-?node-id=748-98) |
 
