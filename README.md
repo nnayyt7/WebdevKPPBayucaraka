@@ -3,9 +3,14 @@
 Hasil slicing desain Figma **"MacBook Pro 14" – 1"** (landing page bertema hiking) ke dalam kode React.
 Halaman dibuat **satu layar penuh tanpa scroll**, mengikuti tampilan desktop di Figma, dan tetap **responsif di tablet dan HP**.
 
-> **Nama:** Fadlan Iffat Inayat
-> **NRP:** 5027261098
-> **Desain Figma:** https://www.figma.com/design/8UV6KGR1E9XO7eh550yC7G/MNTN---Landing-Page--Community-?node-id=748-98
+**Live Demo: [fadlanhiking.vercel.app](https://fadlanhiking.vercel.app/)**
+
+| | |
+| --- | --- |
+| **Nama** | _isi nama kamu_ |
+| **NRP** | _isi NRP kamu_ |
+| **Live Demo** | [https://fadlanhiking.vercel.app](https://fadlanhiking.vercel.app/) |
+| **Desain Figma** | [MNTN – Landing Page (Figma)](https://www.figma.com/design/8UV6KGR1E9XO7eh550yC7G/MNTN---Landing-Page--Community-?node-id=748-98) |
 
 ## Preview
 
